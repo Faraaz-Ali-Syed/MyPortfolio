@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #05060a;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* html keeps a deep fallback color; body is transparent so the fixed animated
+   <Background /> layer is always what shows behind the content. */
+html {
+  background-color: var(--bg);
+}
+
+body {
+background-color: rgba(0, 0, 0, 0.7);
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom cursor: hide the native pointer only on real mouse devices.
+   The <Cursor /> component adds the .custom-cursor class on mount. */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none !important;
+  }
+  /* keep a text caret where typing happens */
+  body.custom-cursor input,
+  body.custom-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+/* Custom scrollbar — techy thin neon */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05060a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#22d3ee, #a855f7);
+  border-radius: 9999px;
+  border: 2px solid #05060a;
+}
+
+@layer components {
+  /* Gradient text used for headings and accents */
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-violet bg-clip-text text-transparent;
+    background-size: 200% 200%;
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-md;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-accent-cyan/40 hover:bg-white/[0.06] hover:shadow-[0_0_30px_-10px_rgba(34,211,238,0.4)];
+  }
+
+  /* Pill / tag */
+  .tag {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-300 transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan;
+  }
+
+  .section-label {
+    @apply mb-3 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-accent-cyan;
+  }
+}
+
+/* Subtle noise/grain overlay helper */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion: disable heavy animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
